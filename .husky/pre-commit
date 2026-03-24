@@ -1,0 +1,23 @@
+# .husky/pre-commit
+
+# Run the build command to check for errors
+echo "Running build check before committing..."
+npm run build
+BUILD_STATUS=$?
+
+if [ $BUILD_STATUS -ne 0 ]; then
+  echo "❌ Build failed. Fix issues before committing."
+  exit 1
+fi
+
+# If build is successful, delete the dist folder
+echo "Build successful. Deleting dist folder..."
+rm -rf dist
+
+# Run lint (check for linting errors in the entire project)
+echo "Running linting checks..."
+npm run lint
+
+# Run format (check for formatting issues in the entire project)
+echo "Running formatting checks..."
+npm run format
